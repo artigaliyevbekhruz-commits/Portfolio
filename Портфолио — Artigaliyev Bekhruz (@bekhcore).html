@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artigaliyev Bekhruz (@bekhcore) — InfoSec & Web Developer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f19',
+            surface: '#111827',
+            surfaceLight: '#1e293b',
+            cyberCyan: '#00f5d4',
+            cyberBlue: '#38bdf8',
+          },
+          boxShadow: {
+            cyber: '0 0 25px -5px rgba(0, 245, 212, 0.15)',
+            cyberHover: '0 0 30px -3px rgba(0, 245, 212, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle cyber grid background */
+    .bg-cyber-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 245, 212, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f5d4;
+    }
+
+    /* Terminal blinking cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    /* Print / PDF styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      header, #filter-tabs, .no-print, #toast-container {
+        display: none !important;
+      }
+      .bg-surface, .bg-obsidian, .bg-surfaceLight\/50 {
+        background: #f8fafc !important;
+        border-color: #cbd5e1 !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      .text-slate-300, .text-slate-400, .text-slate-200 {
+        color: #334155 !important;
+      }
+      .text-cyberCyan, .text-cyberBlue {
+        color: #0369a1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian bg-cyber-grid text-slate-200 antialiased selection:bg-cyberCyan/20 selection:text-cyberCyan">
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Handle -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyberCyan/20 to-cyberBlue/20 border border-cyberCyan/40 flex items-center justify-center font-mono font-bold text-cyberCyan group-hover:shadow-cyber transition">
+          &gt;_
+        </div>
+        <div>
+          <span class="font-mono font-bold text-white tracking-tight text-base sm:text-lg">@bekhcore</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-mono text-cyberCyan/80 bg-cyberCyan/10 px-2 py-0.5 rounded border border-cyberCyan/20">v2026.11</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-cyberCyan transition" data-i18n="nav_about">Обо мне</a>
+        <a href="#skills" class="hover:text-cyberCyan transition" data-i18n="nav_skills">Навыки</a>
+        <a href="#projects" class="hover:text-cyberCyan transition" data-i18n="nav_projects">Проекты</a>
+        <a href="#education" class="hover:text-cyberCyan transition" data-i18n="nav_education">Образование</a>
+        <a href="#contact" class="hover:text-cyberCyan transition" data-i18n="nav_contact">Контакты</a>
+      </nav>
+
+      <!-- Language Switcher + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle Pills -->
+        <div class="flex items-center bg-surface border border-slate-800 rounded-lg p-1 font-mono text-xs" role="group" aria-label="Language switcher">
+          <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1 rounded-md font-semibold transition bg-cyberCyan text-obsidian">RU</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-md font-semibold transition text-slate-400 hover:text-white">EN</button>
+          <button onclick="setLanguage('uz')" id="lang-uz" class="lang-btn px-2.5 py-1 rounded-md font-semibold transition text-slate-400 hover:text-white">UZ</button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-surface border border-slate-800 text-slate-300 hover:text-cyberCyan focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+      <a href="#about" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-cyberCyan" data-i18n="nav_about">Обо мне</a>
+      <a href="#skills" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-cyberCyan" data-i18n="nav_skills">Навыки</a>
+      <a href="#projects" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-cyberCyan" data-i18n="nav_projects">Проекты</a>
+      <a href="#education" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-cyberCyan" data-i18n="nav_education">Образование</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-cyberCyan" data-i18n="nav_contact">Контакты</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <!-- 1. HERO SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left Column: Identity & Quick Contacts -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyberCyan/10 border border-cyberCyan/30 text-cyberCyan text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-cyberCyan animate-pulse"></span>
+          <span data-i18n="hero_status_badge">Открыт к стажировкам и junior-позициям</span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-mono text-sm sm:text-base text-cyberBlue">@bekhcore • 21 <span data-i18n="hero_age">год</span></p>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Artigaliyev <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberCyan to-cyberBlue">Bekhruz</span>
+          </h1>
+          <h2 class="text-lg sm:text-xl font-medium text-slate-300 pt-1" data-i18n="hero_role">
+            Специалист по информационной безопасности / Веб-разработчик
+          </h2>
+        </div>
+
+        <!-- Location & Work Format -->
+        <div class="flex flex-wrap items-center gap-3 text-sm text-slate-400">
+          <span class="inline-flex items-center gap-2 bg-surface/90 border border-slate-800 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-location-dot text-cyberCyan"></i>
+            <span data-i18n="hero_location">Ташкент, Узбекистан</span>
+          </span>
+          <span class="inline-flex items-center gap-2 bg-surface/90 border border-slate-800 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-briefcase text-cyberBlue"></i>
+            <span data-i18n="hero_format">Офис / Гибрид / Удалённо</span>
+          </span>
+        </div>
+
+        <!-- Quick Contact Badges with Copy-to-Clipboard -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <!-- Phone -->
+          <div class="flex items-center justify-between bg-surface border border-slate-800 hover:border-cyberCyan/40 rounded-xl px-4 py-3 transition group">
+            <a href="tel:+998993908307" class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-cyberCyan/10 text-cyberCyan flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone text-xs"></i>
+              </div>
+              <div class="truncate">
+                <div class="text-[11px] font-mono text-slate-400" data-i18n="contact_phone_label">Телефон</div>
+                <div class="text-sm font-medium text-slate-200 truncate">+998 (99) 390-83-07</div>
+              </div>
+            </a>
+            <button onclick="copyText('+998993908307', 'phone')" class="p-2 text-slate-400 hover:text-cyberCyan rounded-lg hover:bg-slate-800 transition" title="Copy phone">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- Telegram -->
+          <div class="flex items-center justify-between bg-surface border border-slate-800 hover:border-cyberBlue/40 rounded-xl px-4 py-3 transition group">
+            <a href="https://t.me/bekhruz_artigaliyev" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-cyberBlue/10 text-cyberBlue flex items-center justify-center shrink-0">
+                <i class="fa-brands fa-telegram text-sm"></i>
+              </div>
+              <div class="truncate">
+                <div class="text-[11px] font-mono text-slate-400">Telegram</div>
+                <div class="text-sm font-medium text-slate-200 truncate">@bekhruz_artigaliyev</div>
+              </div>
+            </a>
+            <button onclick="copyText('@bekhruz_artigaliyev', 'telegram')" class="p-2 text-slate-400 hover:text-cyberBlue rounded-lg hover:bg-slate-800 transition" title="Copy Telegram">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- Email -->
+          <div class="sm:col-span-2 flex items-center justify-between bg-surface border border-slate-800 hover:border-cyberCyan/40 rounded-xl px-4 py-3 transition group">
+            <a href="mailto:artigaliyevbekhruz@gmail.com" class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope text-xs"></i>
+              </div>
+              <div class="truncate">
+                <div class="text-[11px] font-mono text-slate-400">Email</div>
+                <div class="text-sm font-medium text-slate-200 truncate">artigaliyevbekhruz@gmail.com</div>
+              </div>
+            </a>
+            <button onclick="copyText('artigaliyevbekhruz@gmail.com', 'email')" class="p-2 text-slate-400 hover:text-cyberCyan rounded-lg hover:bg-slate-800 transition" title="Copy email">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+          <a href="#projects" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyberCyan to-cyberBlue text-obsidian font-semibold text-sm hover:opacity-95 transition shadow-cyber flex items-center gap-2">
+            <i class="fa-solid fa-terminal text-xs"></i>
+            <span data-i18n="btn_view_projects">Смотреть проекты и CTF</span>
+          </a>
+          <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-surface border border-slate-700 hover:border-cyberCyan/50 text-slate-200 font-medium text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-file-pdf text-cyberCyan"></i>
+            <span data-i18n="btn_save_pdf">Сохранить резюме (PDF)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Terminal Intro Block -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-[#0d1322] border border-slate-800 shadow-cyber overflow-hidden">
+          <!-- Terminal Top Bar -->
+          <div class="bg-slate-900/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">bekhcore@kali:~</span>
+            <div class="w-10"></div>
+          </div>
+
+          <!-- Interactive Command Tabs -->
+          <div class="bg-slate-950/60 px-3 py-2 border-b border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-xs no-print">
+            <button onclick="runTerminalCmd('whoami')" id="cmd-whoami" class="term-cmd-btn px-2.5 py-1 rounded bg-cyberCyan/15 text-cyberCyan border border-cyberCyan/30 transition">
+              $ whoami
+            </button>
+            <button onclick="runTerminalCmd('skills')" id="cmd-skills" class="term-cmd-btn px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 transition">
+              $ skills --list
+            </button>
+            <button onclick="runTerminalCmd('status')" id="cmd-status" class="term-cmd-btn px-2.5 py-1 rounded bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800 transition">
+              $ status
+            </button>
+          </div>
+
+          <!-- Terminal Output Body -->
+          <div id="terminal-output" class="p-5 font-mono text-xs sm:text-sm leading-relaxed space-y-3 min-h-[265px] text-slate-300">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-cyberCyan text-sm font-semibold">01.</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="about_title">Обо мне</h2>
+        <div class="h-px bg-slate-800 flex-1 ml-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Summary Card -->
+        <div class="lg:col-span-2 bg-surface border border-slate-800 rounded-2xl p-6 sm:p-7 space-y-4 leading-relaxed text-slate-300">
+          <p data-i18n="about_p1">
+            Студент 4 курса физико-математического факультета (направление «Математика и информатика») Ташкентского государственного педагогического университета им. Низами (<strong class="text-white">ТГПУ им. Низами / TDPU</strong>) и начинающий специалист по информационной безопасности (завершаю профильное обучение в <strong class="text-cyberCyan">HAAD TC</strong>).
+          </p>
+          <p data-i18n="about_p2">
+            Объединяю навыки веб-разработки и UI/UX-дизайна с фундаментальными знаниями наступательной безопасности (Offensive Security). Понимание принципов работы уязвимостей позволяет мне создавать защищённые веб-приложения и автоматизировать рутинные задачи с помощью скриптов.
+          </p>
+          <p data-i18n="about_p3">
+            Имею практический опыт преподавания алгебры и информатики в школе — умею структурировать информацию и объяснять сложные технические темы простым и понятным языком.
+          </p>
+        </div>
+
+        <!-- Key Highlights Side Card -->
+        <div class="bg-surface border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-cyberBlue" data-i18n="about_highlights_title">Ключевые факты</h3>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-shield-halved text-cyberCyan mt-1"></i>
+                <span data-i18n="about_hl_1">9+ решённых уязвимых машин на HTB, TryHackMe и VulnHub</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-code text-cyberBlue mt-1"></i>
+                <span data-i18n="about_hl_2">Full-stack основа: HTML5, CSS3, JS, PHP + Python/Bash</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-chalkboard-user text-emerald-400 mt-1"></i>
+                <span data-i18n="about_hl_3">Опыт преподавания математики и информатики (5–7 классы)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-car text-amber-400 mt-1"></i>
+                <span data-i18n="about_hl_4">Водительское удостоверение категории B</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span data-i18n="about_target_label">Цель:</span>
+            <span class="text-cyberCyan font-semibold" data-i18n="about_target_val">InfoSec / Web Dev</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS & TOOLS MATRIX -->
+    <section id="skills" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-cyberCyan text-sm font-semibold">02.</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="skills_title">Навыки и стек технологий</h2>
+        <div class="h-px bg-slate-800 flex-1 ml-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Cybersecurity & Pentesting -->
+        <div class="bg-surface border border-slate-800 hover:border-cyberCyan/40 rounded-2xl p-6 transition space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyberCyan/10 border border-cyberCyan/30 text-cyberCyan flex items-center justify-center">
+              <i class="fa-solid fa-user-secret"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-lg" data-i18n="skill_cat_sec">Кибербезопасность и Пентест</h3>
+              <p class="text-xs font-mono text-slate-400">Offensive Security & Labs</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300" data-i18n="skill_sec_desc">
+            Поиск уязвимостей, веб-безопасность, администрирование Linux и практика на CTF-площадках: Hack The Box Academy, PortSwigger Web Security Academy, TryHackMe, VulnHub, DockerLabs (9+ машин).
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberCyan">Nmap</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberCyan">Burp Suite</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberCyan">Wireshark</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberCyan">SQLMap</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">ffuf</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Gobuster</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Hydra</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">John the Ripper</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Linux Admin</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Web Development & Design -->
+        <div class="bg-surface border border-slate-800 hover:border-cyberBlue/40 rounded-2xl p-6 transition space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyberBlue/10 border border-cyberBlue/30 text-cyberBlue flex items-center justify-center">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-lg" data-i18n="skill_cat_web">Веб-разработка и дизайн</h3>
+              <p class="text-xs font-mono text-slate-400">Frontend, Backend & UI/UX</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300" data-i18n="skill_web_desc">
+            Проектирование современных пользовательских интерфейсов, адаптивная вёрстка и разработка веб-приложений с учётом базовой защиты от распространенных веб-уязвимостей (OWASP).
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberBlue">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberBlue">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberBlue">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-cyberBlue">PHP</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">UI/UX Design</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Responsive Layouts</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Programming & Automation -->
+        <div class="bg-surface border border-slate-800 hover:border-emerald-400/40 rounded-2xl p-6 transition space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+              <i class="fa-solid fa-terminal"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-lg" data-i18n="skill_cat_prog">Программирование и автоматизация</h3>
+              <p class="text-xs font-mono text-slate-400">Scripting & Algorithms</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-300" data-i18n="skill_prog_desc">
+            Написание скриптов для автоматизации разведки (recon), парсинга данных, проверки CTF-заданий и решения алгоритмических задач.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-emerald-400">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-emerald-400">Bash</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-emerald-400">C++</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 font-mono text-xs text-slate-200">Git</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Languages -->
+        <div class="bg-surface border border-slate-800 hover:border-purple-400/40 rounded-2xl p-6 transition space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center">
+              <i class="fa-solid fa-language"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-lg" data-i18n="skill_cat_lang">Владение языками</h3>
+              <p class="text-xs font-mono text-slate-400">Communication & Docs</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-white" data-i18n="lang_uz_name">Узбекский язык</span>
+                <span class="text-cyberCyan font-mono" data-i18n="lang_uz_lvl">Родной</span>
+              </div>
+              <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyberCyan h-full rounded-full w-full"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-white" data-i18n="lang_ru_name">Русский язык</span>
+                <span class="text-cyberBlue font-mono" data-i18n="lang_ru_lvl">C1 — Продвинутый</span>
+              </div>
+              <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                <div class="bg-cyberBlue h-full rounded-full w-[92%]"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-medium mb-1">
+                <span class="text-white" data-i18n="lang_en_name">Английский язык</span>
+                <span class="text-emerald-400 font-mono" data-i18n="lang_en_lvl">Техническая документация</span>
+              </div>
+              <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
+                <div class="bg-emerald-400 h-full rounded-full w-[68%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE, LABS & PROJECTS SHOWCASE -->
+    <section id="projects" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1">
+          <span class="font-mono text-cyberCyan text-sm font-semibold">03.</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="projects_title">Проекты и практика</h2>
+          <div class="h-px bg-slate-800 flex-1 ml-2 hidden sm:block"></div>
+        </div>
+
+        <!-- Interactive Filter Tabs -->
+        <div id="filter-tabs" class="flex flex-wrap gap-2 font-mono text-xs">
+          <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-cyberCyan text-obsidian font-semibold transition" data-i18n="filter_all">
+            Все (5)
+          </button>
+          <button onclick="filterProjects('security')" data-filter="security" class="filter-btn px-3 py-1.5 rounded-lg bg-surface border border-slate-800 text-slate-300 hover:border-cyberCyan/50 transition" data-i18n="filter_sec">
+            Кибербезопасность
+          </button>
+          <button onclick="filterProjects('web')" data-filter="web" class="filter-btn px-3 py-1.5 rounded-lg bg-surface border border-slate-800 text-slate-300 hover:border-cyberCyan/50 transition" data-i18n="filter_web">
+            Веб и код
+          </button>
+          <button onclick="filterProjects('education')" data-filter="education" class="filter-btn px-3 py-1.5 rounded-lg bg-surface border border-slate-800 text-slate-300 hover:border-cyberCyan/50 transition" data-i18n="filter_edu">
+            Образование
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Project 1: CTF & Vulnerable Lab Exploitation -->
+        <article data-category="security" class="project-card bg-surface border border-slate-800 hover:border-cyberCyan/50 rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-cyberCyan/10 text-cyberCyan font-mono text-xs border border-cyberCyan/20">Cybersecurity</span>
+              <i class="fa-solid fa-flag text-slate-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="proj1_title">CTF и эксплуатация уязвимых лабораторий</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proj1_desc">
+              Успешно пройдено 9 уязвимых виртуальных машин на площадках Hack The Box, TryHackMe и VulnHub. Отработка веб-уязвимостей (SQLi, XSS, IDOR, SSRF) в PortSwigger Web Security Academy.
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+            <span class="bg-slate-900 px-2 py-0.5 rounded">HTB</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">PortSwigger</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">TryHackMe</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">VulnHub</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Custom Linux CTF Challenges -->
+        <article data-category="security web" class="project-card bg-surface border border-slate-800 hover:border-cyberCyan/50 rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-cyberCyan/10 text-cyberCyan font-mono text-xs border border-cyberCyan/20">Linux & Scripting</span>
+              <i class="fa-brands fa-linux text-slate-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="proj2_title">Разработка авторских Linux CTF-задач</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proj2_desc">
+              Проектирование многоэтапных CTF-тасков в среде Linux с использованием скрытых файлов, прав доступа, кодирования Base64/reverse и автоматических скриптов проверки флагов на Python и Bash.
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Linux</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Bash</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Python</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">CTF Design</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Web Design & Full-Stack Mini-Apps -->
+        <article data-category="web" class="project-card bg-surface border border-slate-800 hover:border-cyberBlue/50 rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-cyberBlue/10 text-cyberBlue font-mono text-xs border border-cyberBlue/20">Web & UI/UX</span>
+              <i class="fa-solid fa-globe text-slate-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="proj3_title">Веб-дизайн и Full-Stack мини-приложения</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proj3_desc">
+              Создание адаптивных веб-сайтов и пользовательских интерфейсов с нуля на HTML, CSS, JavaScript и PHP с внедрением базовых мер защиты по стандартам OWASP (фильтрация ввода, защита сессий).
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+            <span class="bg-slate-900 px-2 py-0.5 rounded">HTML/CSS</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">JavaScript</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">PHP</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">OWASP</span>
+          </div>
+        </article>
+
+        <!-- Project 4: Automation & Security Scripts -->
+        <article data-category="security web" class="project-card bg-surface border border-slate-800 hover:border-emerald-400/50 rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-xs border border-emerald-500/20">Automation</span>
+              <i class="fa-solid fa-gears text-slate-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="proj4_title">Скрипты автоматизации и разведки</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proj4_desc">
+              Разработка утилит на Python и Bash для автоматизации первичного сбора информации (recon), парсинга веб-страниц, анализа логов и ускорения рутинных системных операций.
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Python</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Bash</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Recon</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">CLI Tools</span>
+          </div>
+        </article>
+
+        <!-- Project 5: IT & Math Teaching Practicum -->
+        <article data-category="education" class="project-card bg-surface border border-slate-800 hover:border-amber-400/50 rounded-2xl p-6 flex flex-col justify-between transition duration-200 hover:-translate-y-1">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 font-mono text-xs border border-amber-500/20">Education</span>
+              <i class="fa-solid fa-graduation-cap text-slate-500"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white" data-i18n="proj5_title">Преподавательская практика по ИТ и математике</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="proj5_desc">
+              Проведение уроков алгебры (7 класс) и информатики (5–7 классы) в общеобразовательной школе. Исследование методик визуального программирования (Scratch, Node-RED, Blueprints).
+            </p>
+          </div>
+          <div class="pt-5 mt-4 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-400">
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Algebra</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Scratch</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Node-RED</span>
+            <span class="bg-slate-900 px-2 py-0.5 rounded">Blueprints</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION & CERTIFICATIONS TIMELINE -->
+    <section id="education" class="scroll-mt-24 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-cyberCyan text-sm font-semibold">04.</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="edu_title">Образование и курсы</h2>
+        <div class="h-px bg-slate-800 flex-1 ml-2"></div>
+      </div>
+
+      <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-4 space-y-8 pl-6 sm:pl-8 py-2">
+        <!-- Item 1: HAAD TC -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cyberCyan shadow-cyber"></span>
+          <div class="bg-surface border border-slate-800 rounded-2xl p-6 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberCyan/10 text-cyberCyan border border-cyberCyan/30">2026</span>
+              <span class="text-xs font-mono text-slate-400" data-i18n="edu_1_badge">Повышение квалификации / Курсы</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white">HAAD TC</h3>
+            <p class="text-sm sm:text-base text-cyberBlue font-medium" data-i18n="edu_1_spec">
+              Информационная безопасность телекоммуникационных систем (специалист по защите информации)
+            </p>
+            <p class="text-sm text-slate-400" data-i18n="edu_1_desc">
+              Практическая подготовка по анализу защищённости сетей, веб-приложений, работе с инструментами пентеста и защите телекоммуникационной инфраструктуры.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: TDPU / Nizami -->
+        <div class="relative">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cyberBlue"></span>
+          <div class="bg-surface border border-slate-800 rounded-2xl p-6 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyberBlue/10 text-cyberBlue border border-cyberBlue/30" data-i18n="edu_2_year">2024 – 2027 (В процессе)</span>
+              <span class="text-xs font-mono text-slate-400" data-i18n="edu_2_badge">Неоконченное высшее</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="edu_2_uni">
+              Ташкентский государственный педагогический университет им. Низами (TDPU)
+            </h3>
+            <p class="text-sm sm:text-base text-slate-200 font-medium" data-i18n="edu_2_spec">
+              Физико-математический факультет — Математика и информатика
+            </p>
+            <p class="text-sm text-slate-400" data-i18n="edu_2_desc">
+              Фундаментальная математическая подготовка, алгоритмизация, программирование и методика преподавания точных и компьютерных наук.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & RESUME SUMMARY FOOTER -->
+    <footer id="contact" class="scroll-mt-24 pt-4">
+      <div class="bg-gradient-to-br from-surface to-[#0e1526] border border-slate-800 rounded-2xl p-6 sm:p-10 space-y-8 shadow-cyber">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <span class="font-mono text-xs text-cyberCyan uppercase tracking-wider" data-i18n="footer_kicker">Связаться со мной</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="footer_title">Готов к новым задачам и стажировке</h2>
+            <p class="text-sm text-slate-400" data-i18n="footer_sub">
+              Открыт для предложений по информационной безопасности, веб-разработке и технической поддержке в Ташкенте или удалённо.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-3 no-print">
+            <a href="https://t.me/bekhruz_artigaliyev" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-cyberBlue text-obsidian font-semibold text-sm hover:opacity-90 transition flex items-center gap-2">
+              <i class="fa-brands fa-telegram text-base"></i>
+              <span>Telegram</span>
+            </a>
+            <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyberCyan text-white font-medium text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-print text-cyberCyan"></i>
+              <span data-i18n="btn_print">Печать / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Contact Summary Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-slate-800/80 text-sm">
+          <div class="bg-obsidian/60 border border-slate-800/80 rounded-xl p-4">
+            <div class="text-xs font-mono text-slate-400 mb-1" data-i18n="contact_phone_label">Телефон</div>
+            <a href="tel:+998993908307" class="font-medium text-white hover:text-cyberCyan transition">+998 (99) 390-83-07</a>
+          </div>
+
+          <div class="bg-obsidian/60 border border-slate-800/80 rounded-xl p-4">
+            <div class="text-xs font-mono text-slate-400 mb-1">Telegram</div>
+            <a href="https://t.me/bekhruz_artigaliyev" target="_blank" rel="noopener noreferrer" class="font-medium text-white hover:text-cyberBlue transition">@bekhruz_artigaliyev</a>
+          </div>
+
+          <div class="bg-obsidian/60 border border-slate-800/80 rounded-xl p-4">
+            <div class="text-xs font-mono text-slate-400 mb-1">Email</div>
+            <a href="mailto:artigaliyevbekhruz@gmail.com" class="font-medium text-white hover:text-cyberCyan transition break-all">artigaliyevbekhruz@gmail.com</a>
+          </div>
+
+          <div class="bg-obsidian/60 border border-slate-800/80 rounded-xl p-4">
+            <div class="text-xs font-mono text-slate-400 mb-1" data-i18n="footer_extra_label">Дополнительно</div>
+            <div class="font-medium text-slate-200" data-i18n="footer_extra_val">Права категории B • Ташкент</div>
+          </div>
+        </div>
+
+        <!-- Copyright Line -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500 pt-2">
+          <div>© 2026 Artigaliyev Bekhruz (@bekhcore). All rights reserved.</div>
+          <div>Built with clean code &amp; security mindset.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Localization, Interactive Terminal & Filter Logic -->
+  <script>
+    // Multilingual Dictionary (RU / EN / UZ)
+    const translations = {
+      ru: {
+        nav_about: "Обо мне",
+        nav_skills: "Навыки",
+        nav_projects: "Проекты",
+        nav_education: "Образование",
+        nav_contact: "Контакты",
+        hero_status_badge: "Открыт к стажировкам и junior-позициям",
+        hero_age: "год",
+        hero_role: "Специалист по информационной безопасности / Веб-разработчик",
+        hero_location: "Ташкент, Узбекистан",
+        hero_format: "Офис / Гибрид / Удалённо",
+        contact_phone_label: "Телефон",
+        btn_view_projects: "Смотреть проекты и CTF",
+        btn_save_pdf: "Сохранить резюме (PDF)",
+        about_title: "Обо мне",
+        about_p1: 'Студент 4 курса физико-математического факультета (направление «Математика и информатика») Ташкентского государственного педагогического университета им. Низами (<strong class="text-white">ТГПУ им. Низами / TDPU</strong>) и начинающий специалист по информационной безопасности (завершаю профильное обучение в <strong class="text-cyberCyan">HAAD TC</strong>).',
+        about_p2: "Объединяю навыки веб-разработки и UI/UX-дизайна с фундаментальными знаниями наступательной безопасности (Offensive Security). Понимание принципов работы уязвимостей позволяет мне создавать защищённые веб-приложения и автоматизировать рутинные задачи с помощью скриптов.",
+        about_p3: "Имею практический опыт преподавания алгебры и информатики в школе — умею структурировать информацию и объяснять сложные технические темы простым и понятным языком.",
+        about_highlights_title: "Ключевые факты",
+        about_hl_1: "9+ решённых уязвимых машин на HTB, TryHackMe и VulnHub",
+        about_hl_2: "Full-stack основа: HTML5, CSS3, JS, PHP + Python/Bash",
+        about_hl_3: "Опыт преподавания математики и информатики (5–7 классы)",
+        about_hl_4: "Водительское удостоверение категории B",
+        about_target_label: "Цель:",
+        about_target_val: "InfoSec / Web Dev",
+        skills_title: "Навыки и стек технологий",
+        skill_cat_sec: "Кибербезопасность и Пентест",
+        skill_sec_desc: "Поиск уязвимостей, веб-безопасность, администрирование Linux и практика на CTF-площадках: Hack The Box Academy, PortSwigger Web Security Academy, TryHackMe, VulnHub, DockerLabs (9+ машин).",
+        skill_cat_web: "Веб-разработка и дизайн",
+        skill_web_desc: "Проектирование современных пользовательских интерфейсов, адаптивная вёрстка и разработка веб-приложений с учётом базовой защиты от распространенных веб-уязвимостей (OWASP).",
+        skill_cat_prog: "Программирование и автоматизация",
+        skill_prog_desc: "Написание скриптов для автоматизации разведки (recon), парсинга данных, проверки CTF-заданий и решения алгоритмических задач.",
+        skill_cat_lang: "Владение языками",
+        lang_uz_name: "Узбекский язык",
+        lang_uz_lvl: "Родной",
+        lang_ru_name: "Русский язык",
+        lang_ru_lvl: "C1 — Продвинутый",
+        lang_en_name: "Английский язык",
+        lang_en_lvl: "Техническая документация",
+        projects_title: "Проекты и практика",
+        filter_all: "Все (5)",
+        filter_sec: "Кибербезопасность",
+        filter_web: "Веб и код",
+        filter_edu: "Образование",
+        proj1_title: "CTF и эксплуатация уязвимых лабораторий",
+        proj1_desc: "Успешно пройдено 9 уязвимых виртуальных машин на площадках Hack The Box, TryHackMe и VulnHub. Отработка веб-уязвимостей (SQLi, XSS, IDOR, SSRF) в PortSwigger Web Security Academy.",
+        proj2_title: "Разработка авторских Linux CTF-задач",
+        proj2_desc: "Проектирование многоэтапных CTF-тасков в среде Linux с использованием скрытых файлов, прав доступа, кодирования Base64/reverse и автоматических скриптов проверки флагов на Python и Bash.",
+        proj3_title: "Веб-дизайн и Full-Stack мини-приложения",
+        proj3_desc: "Создание адаптивных веб-сайтов и пользовательских интерфейсов с нуля на HTML, CSS, JavaScript и PHP с внедрением базовых мер защиты по стандартам OWASP (фильтрация ввода, защита сессий).",
+        proj4_title: "Скрипты автоматизации и разведки",
+        proj4_desc: "Разработка утилит на Python и Bash для автоматизации первичного сбора информации (recon), парсинга веб-страниц, анализа логов и ускорения рутинных системных операций.",
+        proj5_title: "Преподавательская практика по ИТ и математике",
+        proj5_desc: "Проведение уроков алгебры (7 класс) и информатики (5–7 классы) в общеобразовательной школе. Исследование методик визуального программирования (Scratch, Node-RED, Blueprints).",
+        edu_title: "Образование и курсы",
+        edu_1_badge: "Повышение квалификации / Курсы",
+        edu_1_spec: "Информационная безопасность телекоммуникационных систем (специалист по защите информации)",
+        edu_1_desc: "Практическая подготовка по анализу защищённости сетей, веб-приложений, работе с инструментами пентеста и защите телекоммуникационной инфраструктуры.",
+        edu_2_year: "2024 – 2027 (В процессе)",
+        edu_2_badge: "Неоконченное высшее",
+        edu_2_uni: "Ташкентский государственный педагогический университет им. Низами (TDPU)",
+        edu_2_spec: "Физико-математический факультет — Математика и информатика",
+        edu_2_desc: "Фундаментальная математическая подготовка, алгоритмизация, программирование и методика преподавания точных и компьютерных наук.",
+        footer_kicker: "Связаться со мной",
+        footer_title: "Готов к новым задачам и стажировке",
+        footer_sub: "Открыт для предложений по информационной безопасности, веб-разработке и технической поддержке в Ташкенте или удалённо.",
+        btn_print: "Печать / PDF",
+        footer_extra_label: "Дополнительно",
+        footer_extra_val: "Права категории B • Ташкент",
+        toast_copied: "Скопировано в буфер обмена:"
+      },
+      en: {
+        nav_about: "About",
+        nav_skills: "Skills",
+        nav_projects: "Projects",
+        nav_education: "Education",
+        nav_contact: "Contact",
+        hero_status_badge: "Open to internships & junior roles",
+        hero_age: "y.o.",
+        hero_role: "Junior Information Security Specialist & Web Developer",
+        hero_location: "Tashkent, Uzbekistan",
+        hero_format: "On-site / Hybrid / Remote",
+        contact_phone_label: "Phone",
+        btn_view_projects: "View Projects & CTF",
+        btn_save_pdf: "Save Resume (PDF)",
+        about_title: "About Me",
+        about_p1: '4th-year student at the Faculty of Physics and Mathematics (Mathematics & Computer Science) at Tashkent State Pedagogical University named after Nizami (<strong class="text-white">TDPU</strong>), and a junior information security specialist completing specialized training at <strong class="text-cyberCyan">HAAD TC</strong>.',
+        about_p2: "I combine web development and UI/UX design skills with offensive security fundamentals. Understanding how vulnerabilities work enables me to build secure web applications and automate routine tasks with scripts.",
+        about_p3: "Experienced in teaching school algebra and computer science during practicum — capable of structuring complex technical topics and explaining them clearly.",
+        about_highlights_title: "Key Highlights",
+        about_hl_1: "9+ vulnerable machines rooted on HTB, TryHackMe & VulnHub",
+        about_hl_2: "Full-stack base: HTML5, CSS3, JS, PHP + Python/Bash",
+        about_hl_3: "Teaching practicum in Math & CS (Grades 5–7)",
+        about_hl_4: "Category B Driver's License",
+        about_target_label: "Target:",
+        about_target_val: "InfoSec / Web Dev",
+        skills_title: "Technical Skills & Stack",
+        skill_cat_sec: "Cybersecurity & Pentesting",
+        skill_sec_desc: "Vulnerability assessment, web security, Linux administration, and hands-on CTF labs across Hack The Box Academy, PortSwigger Web Security Academy, TryHackMe, VulnHub, and DockerLabs (9+ machines).",
+        skill_cat_web: "Web Development & Design",
+        skill_web_desc: "Designing clean user interfaces, responsive layouts, and full-stack web apps built with foundational OWASP security hardening in mind.",
+        skill_cat_prog: "Programming & Automation",
+        skill_prog_desc: "Writing scripts for reconnaissance automation, web parsing, CTF flag verification, and solving algorithmic challenges.",
+        skill_cat_lang: "Languages",
+        lang_uz_name: "Uzbek",
+        lang_uz_lvl: "Native",
+        lang_ru_name: "Russian",
+        lang_ru_lvl: "C1 — Advanced",
+        lang_en_name: "English",
+        lang_en_lvl: "Technical Documentation",
+        projects_title: "Experience, Labs & Projects",
+        filter_all: "All (5)",
+        filter_sec: "Cybersecurity",
+        filter_web: "Web & Code",
+        filter_edu: "Education",
+        proj1_title: "CTF & Vulnerable Lab Exploitation",
+        proj1_desc: "Solved 9 vulnerable machines across Hack The Box, TryHackMe, and VulnHub. Practiced web exploitation (SQLi, XSS, IDOR, SSRF) on PortSwigger Web Security Academy.",
+        proj2_title: "Custom Linux CTF Challenges",
+        proj2_desc: "Designed multi-stage Linux CTF tasks featuring hidden files, file permissions, Base64/reverse encoding, and automated flag verification scripts in Python and Bash.",
+        proj3_title: "Web Design & Full-Stack Mini-Apps",
+        proj3_desc: "Built responsive websites and web interfaces from scratch using HTML, CSS, JavaScript, and PHP with basic OWASP security hardening (input sanitization, session protection).",
+        proj4_title: "Automation & Security Scripts",
+        proj4_desc: "Developed Python and Bash utilities for reconnaissance automation, data parsing, log inspection, and streamlining routine system operations.",
+        proj5_title: "IT & Math Teaching Practicum",
+        proj5_desc: "Taught 7th-grade algebra and 5th–7th-grade computer science at school. Researched visual programming methodologies (Scratch, Node-RED, Blueprints).",
+        edu_title: "Education & Certifications",
+        edu_1_badge: "Specialized Training / Course",
+        edu_1_spec: "Information Security of Telecommunication Systems (Information Security Specialist)",
+        edu_1_desc: "Hands-on training in network and web application security assessment, pentesting toolkits, and protecting telecommunication infrastructure.",
+        edu_2_year: "2024 – 2027 (In progress)",
+        edu_2_badge: "Bachelor's Degree (Undergraduate)",
+        edu_2_uni: "Tashkent State Pedagogical University named after Nizami (TDPU)",
+        edu_2_spec: "Faculty of Physics and Mathematics — Mathematics & Computer Science",
+        edu_2_desc: "Strong mathematical foundation, algorithms, programming, and methodologies for teaching exact and computer sciences.",
+        footer_kicker: "Get in Touch",
+        footer_title: "Ready for new challenges & internships",
+        footer_sub: "Open to opportunities in Information Security, Web Development, or Technical Support in Tashkent or remotely.",
+        btn_print: "Print / PDF",
+        footer_extra_label: "Additional",
+        footer_extra_val: "Category B License • Tashkent",
+        toast_copied: "Copied to clipboard:"
+      },
+      uz: {
+        nav_about: "Men haqimda",
+        nav_skills: "Ko‘nikmalar",
+        nav_projects: "Loyihalar",
+        nav_education: "Ta’lim",
+        nav_contact: "Aloqa",
+        hero_status_badge: "Stajirovka va junior vakansiyalar uchun ochiq",
+        hero_age: "yosh",
+        hero_role: "Axborot xavfsizligi mutaxassisi / Veb-dasturchi",
+        hero_location: "Toshkent, O‘zbekiston",
+        hero_format: "Ofis / Gibrid / Masofaviy",
+        contact_phone_label: "Telefon",
+        btn_view_projects: "Loyihalar va CTF",
+        btn_save_pdf: "Rezyumeni saqlash (PDF)",
+        about_title: "Men haqimda",
+        about_p1: 'Nizomiy nomidagi Toshkent davlat pedagogika universiteti (<strong class="text-white">TDPU</strong>) Fizika-matematika fakulteti (Matematika va informatika yo‘nalishi) 4-kurs talabasi hamda <strong class="text-cyberCyan">HAAD TC</strong> markazida axborot xavfsizligi bo‘yicha tahsil olayotgan boshlang‘ich mutaxassis.',
+        about_p2: "Veb-dasturlash va UI/UX dizayn ko‘nikmalarini hujumkor xavfsizlik (Offensive Security) asoslari bilan birlashtiraman. Zaifliklarning ishlash tamoyillarini tushunish menga himoyalangan veb-ilovalarni yaratish va vazifalarni avtomatlashtirish imkonini beradi.",
+        about_p3: "Maktab amaliyotida algebra va informatika fanlaridan dars berish tajribasiga egaman — murakkab texnik mavzularni sodda va tushunarli tilda tushuntira olaman.",
+        about_highlights_title: "Asosiy faktlar",
+        about_hl_1: "HTB, TryHackMe va VulnHub’da 9+ zaif mashinalar yechilgan",
+        about_hl_2: "Full-stack asos: HTML5, CSS3, JS, PHP + Python/Bash",
+        about_hl_3: "Matematika va informatikadan dars berish tajribasi (5–7-sinflar)",
+        about_hl_4: "B toifadagi haydovchilik guvohnomasi",
+        about_target_label: "Maqsad:",
+        about_target_val: "InfoSec / Web Dev",
+        skills_title: "Ko‘nikmalar va texnologiyalar",
+        skill_cat_sec: "Kiberxavfsizlik va Pentest",
+        skill_sec_desc: "Zaifliklarni qidirish, veb-xavfsizlik, Linux administratsiyasi va CTF platformalarida amaliyot: Hack The Box Academy, PortSwigger Web Security Academy, TryHackMe, VulnHub, DockerLabs (9+ mashina).",
+        skill_cat_web: "Veb-dasturlash va dizayn",
+        skill_web_desc: "Zamonaviy foydalanuvchi interfeyslarini loyihalash, moslashuvchan verstka va OWASP xavfsizlik standartlarini hisobga olgan holda veb-ilovalar yaratish.",
+        skill_cat_prog: "Dasturlash va avtomatlashtirish",
+        skill_prog_desc: "Razvedka (recon), ma’lumotlarni tahlil qilish, CTF topshiriqlarini tekshirish va algoritmik masalalarni yechish uchun skriptlar yozish.",
+        skill_cat_lang: "Tillar",
+        lang_uz_name: "O‘zbek tili",
+        lang_uz_lvl: "Ona tili",
+        lang_ru_name: "Rus tili",
+        lang_ru_lvl: "C1 — Yuqori daraja",
+        lang_en_name: "Ingliz tili",
+        lang_en_lvl: "Texnik hujjatlar",
+        projects_title: "Loyihalar va amaliyot",
+        filter_all: "Barchasi (5)",
+        filter_sec: "Kiberxavfsizlik",
+        filter_web: "Veb va kod",
+        filter_edu: "Ta’lim",
+        proj1_title: "CTF va zaif laboratoriyalarni ekspluatatsiya qilish",
+        proj1_desc: "Hack The Box, TryHackMe va VulnHub platformalarida 9 ta zaif virtual mashina muvaffaqiyatli yechilgan. PortSwigger Web Security Academy’da veb-zaifliklar (SQLi, XSS, IDOR, SSRF) bo‘yicha amaliyot.",
+        proj2_title: "Mualliflik Linux CTF topshiriqlarini yaratish",
+        proj2_desc: "Linux muhitida yashirin fayllar, kirish huquqlari, Base64/reverse kodlash hamda Python va Bash’da avtomatik tekshiruv skriptlariga ega ko‘p bosqichli CTF vazifalarini loyihalash.",
+        proj3_title: "Veb-dizayn va Full-Stack mini-ilovalar",
+        proj3_desc: "HTML, CSS, JavaScript va PHP yordamida noldan moslashuvchan veb-saytlar va interfeyslar yaratish (OWASP bazaviy himoya choralari bilan).",
+        proj4_title: "Avtomatlashtirish va razvedka skriptlari",
+        proj4_desc: "Ma’lumot yig‘ish (recon), veb-sahifalarni parsing qilish va kundalik tizim jarayonlarini tezlashtirish uchun Python va Bash utilitalarini ishlab chiqish.",
+        proj5_title: "IT va matematika bo‘yicha o‘qituvchilik amaliyoti",
+        proj5_desc: "Maktabda 7-sinflarga algebra va 5–7-sinflarga informatika fanlaridan dars o‘tish. Vizual dasturlash metodikalarini (Scratch, Node-RED, Blueprints) tadqiq qilish.",
+        edu_title: "Ta’lim va kurslar",
+        edu_1_badge: "Malaka oshirish / Kurslar",
+        edu_1_spec: "Telekommunikatsiya tizimlarining axborot xavfsizligi (axborotni himoya qilish mutaxassisi)",
+        edu_1_desc: "Tarmoqlar va veb-ilovalar xavfsizligini tahlil qilish, pentest vositalari bilan ishlash va telekommunikatsiya infratuzilmasini himoyalash bo‘yicha amaliy tayyorgarlik.",
+        edu_2_year: "2024 – 2027 (Jarayonda)",
+        edu_2_badge: "Tugallanmagan oliy",
+        edu_2_uni: "Nizomiy nomidagi Toshkent davlat pedagogika universiteti (TDPU)",
+        edu_2_spec: "Fizika-matematika fakulteti — Matematika va informatika",
+        edu_2_desc: "Fundamental matematik tayyorgarlik, algoritmlash, dasturlash hamda aniq va kompyuter fanlarini o‘qitish metodikasi.",
+        footer_kicker: "Bog‘lanish",
+        footer_title: "Yangi vazifalar va stajirovkaga tayyorman",
+        footer_sub: "Toshkentda yoki masofaviy tarzda axborot xavfsizligi, veb-dasturlash va texnik yordam bo‘yicha takliflar uchun ochiqman.",
+        btn_print: "Chop etish / PDF",
+        footer_extra_label: "Qo‘shimcha",
+        footer_extra_val: "B toifa haydovchilik guvohnomasi • Toshkent",
+        toast_copied: "Buferga nusxalandi:"
+      }
+    };
+
+    // Terminal Command Outputs per Language
+    const terminalContent = {
+      ru: {
+        whoami: `
+          <div class="text-cyberCyan">$ whoami</div>
+          <div class="text-white font-semibold">Artigaliyev Bekhruz (@bekhcore)</div>
+          <div class="text-slate-400">Role: Junior InfoSec Specialist &amp; Web Developer</div>
+          <div class="text-slate-400">Edu: TDPU (Math &amp; CS, 4th yr) + HAAD TC (InfoSec)</div>
+          <div class="text-slate-400">Loc: Tashkent, Uzbekistan</div>
+          <div class="pt-2 text-emerald-400">&gt; Ready for security audits, web dev &amp; automation.<span class="cursor-blink">_</span></div>
+        `,
+        skills: `
+          <div class="text-cyberCyan">$ skills --list</div>
+          <div><span class="text-cyberBlue">[SEC]</span> Nmap, Burp Suite, Wireshark, SQLMap, ffuf, Gobuster, Hydra, John</div>
+          <div><span class="text-cyberBlue">[LAB]</span> HTB, PortSwigger, TryHackMe, VulnHub (9+ rooted)</div>
+          <div><span class="text-emerald-400">[WEB]</span> HTML5, CSS3, JavaScript, PHP, UI/UX</div>
+          <div><span class="text-amber-400">[DEV]</span> Python, Bash, C++, Linux<span class="cursor-blink">_</span></div>
+        `,
+        status: `
+          <div class="text-cyberCyan">$ status --check</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Availability: Full-time / Internship / Hybrid / Remote</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Languages: UZ (Native), RU (C1), EN (Tech Docs)</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Contact: @bekhruz_artigaliyev<span class="cursor-blink">_</span></div>
+        `
+      },
+      en: {
+        whoami: `
+          <div class="text-cyberCyan">$ whoami</div>
+          <div class="text-white font-semibold">Artigaliyev Bekhruz (@bekhcore)</div>
+          <div class="text-slate-400">Role: Junior InfoSec Specialist &amp; Web Developer</div>
+          <div class="text-slate-400">Edu: TDPU (Math &amp; CS, 4th yr) + HAAD TC (InfoSec)</div>
+          <div class="text-slate-400">Loc: Tashkent, Uzbekistan</div>
+          <div class="pt-2 text-emerald-400">&gt; Ready for security audits, web dev &amp; automation.<span class="cursor-blink">_</span></div>
+        `,
+        skills: `
+          <div class="text-cyberCyan">$ skills --list</div>
+          <div><span class="text-cyberBlue">[SEC]</span> Nmap, Burp Suite, Wireshark, SQLMap, ffuf, Gobuster, Hydra, John</div>
+          <div><span class="text-cyberBlue">[LAB]</span> HTB, PortSwigger, TryHackMe, VulnHub (9+ rooted)</div>
+          <div><span class="text-emerald-400">[WEB]</span> HTML5, CSS3, JavaScript, PHP, UI/UX</div>
+          <div><span class="text-amber-400">[DEV]</span> Python, Bash, C++, Linux<span class="cursor-blink">_</span></div>
+        `,
+        status: `
+          <div class="text-cyberCyan">$ status --check</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Availability: Full-time / Internship / Hybrid / Remote</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Languages: UZ (Native), RU (C1), EN (Tech Docs)</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Contact: @bekhruz_artigaliyev<span class="cursor-blink">_</span></div>
+        `
+      },
+      uz: {
+        whoami: `
+          <div class="text-cyberCyan">$ whoami</div>
+          <div class="text-white font-semibold">Artigaliyev Bekhruz (@bekhcore)</div>
+          <div class="text-slate-400">Role: Axborot xavfsizligi mutaxassisi &amp; Veb-dasturchi</div>
+          <div class="text-slate-400">Edu: TDPU (Matematika va informatika, 4-kurs) + HAAD TC</div>
+          <div class="text-slate-400">Loc: Toshkent, O‘zbekiston</div>
+          <div class="pt-2 text-emerald-400">&gt; Kiberxavfsizlik, veb-dasturlash va avtomatlashtirishga tayyor.<span class="cursor-blink">_</span></div>
+        `,
+        skills: `
+          <div class="text-cyberCyan">$ skills --list</div>
+          <div><span class="text-cyberBlue">[SEC]</span> Nmap, Burp Suite, Wireshark, SQLMap, ffuf, Gobuster, Hydra, John</div>
+          <div><span class="text-cyberBlue">[LAB]</span> HTB, PortSwigger, TryHackMe, VulnHub (9+ mashina)</div>
+          <div><span class="text-emerald-400">[WEB]</span> HTML5, CSS3, JavaScript, PHP, UI/UX</div>
+          <div><span class="text-amber-400">[DEV]</span> Python, Bash, C++, Linux<span class="cursor-blink">_</span></div>
+        `,
+        status: `
+          <div class="text-cyberCyan">$ status --check</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Bandlik: To‘liq bandlik / Stajirovka / Gibrid / Masofaviy</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Tillar: UZ (Ona tili), RU (C1), EN (Texnik hujjatlar)</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400">[OK]</span> Aloqa: @bekhruz_artigaliyev<span class="cursor-blink">_</span></div>
+        `
+      }
+    };
+
+    let currentLang = 'ru';
+    let currentTermCmd = 'whoami';
+
+    // Apply language across all elements
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update active language button styling
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('bg-cyberCyan', 'text-obsidian');
+        btn.classList.add('text-slate-400', 'hover:text-white');
+      });
+      const activeBtn = document.getElementById(`lang-${lang}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400', 'hover:text-white');
+        activeBtn.classList.add('bg-cyberCyan', 'text-obsidian');
+      }
+
+      // Translate DOM nodes
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Refresh terminal output in selected language
+      runTerminalCmd(currentTermCmd);
+    }
+
+    // Run interactive terminal command
+    function runTerminalCmd(cmd) {
+      currentTermCmd = cmd;
+      const outputEl = document.getElementById('terminal-output');
+      if (outputEl && terminalContent[currentLang][cmd]) {
+        outputEl.innerHTML = terminalContent[currentLang][cmd];
+      }
+
+      // Update button highlights
+      document.querySelectorAll('.term-cmd-btn').forEach(btn => {
+        btn.classList.remove('bg-cyberCyan/15', 'text-cyberCyan', 'border-cyberCyan/30');
+        btn.classList.add('bg-slate-900', 'text-slate-400', 'border-slate-800');
+      });
+      const activeCmdBtn = document.getElementById(`cmd-${cmd}`);
+      if (activeCmdBtn) {
+        activeCmdBtn.classList.remove('bg-slate-900', 'text-slate-400', 'border-slate-800');
+        activeCmdBtn.classList.add('bg-cyberCyan/15', 'text-cyberCyan', 'border-cyberCyan/30');
+      }
+    }
+
+    // Filter Project Cards
+    function filterProjects(category) {
+      // Update filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-cyberCyan', 'text-obsidian', 'font-semibold');
+        btn.classList.add('bg-surface', 'border', 'border-slate-800', 'text-slate-300');
+      });
+      const activeFilterBtn = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+      if (activeFilterBtn) {
+        activeFilterBtn.classList.remove('bg-surface', 'border', 'border-slate-800', 'text-slate-300');
+        activeFilterBtn.classList.add('bg-cyberCyan', 'text-obsidian', 'font-semibold');
+      }
+
+      // Show/Hide cards
+      document.querySelectorAll('.project-card').forEach(card => {
+        const cardCats = card.getAttribute('data-category').split(' ');
+        if (category === 'all' || cardCats.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Copy to Clipboard using execCommand fallback for iframe safety + Custom Toast
+    function copyText(text) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${translations[currentLang].toast_copied} ${text}`);
+      } catch (err) {
+        showToast(text);
+      }
+    }
+
+    // Non-intrusive Toast Notification
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 border border-cyberCyan/50 text-slate-100 px-4 py-3 rounded-xl shadow-cyber font-mono text-xs flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-check-circle text-cyberCyan"></i><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Initialize default state on load
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('ru');
+    });
+  </script>
+</body>
+</html>
